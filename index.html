@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameVault — Steam-like Library</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">GV</div>
+      <div>
+        <div class="brand-title">GameVault</div>
+        <div class="brand-subtitle">Steam-like mobile game library</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="stat-pill">
+        <span id="gamesCount">0</span>
+        <small>игр</small>
+      </div>
+      <div class="stat-pill">
+        <span id="favCount">0</span>
+        <small>в избранном</small>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel hero-panel">
+        <div class="eyebrow">Premium Library</div>
+        <h1>Библиотека игр в одном месте</h1>
+        <p>
+          Красивый каталог, избранное, фильтры, сортировка и быстрый переход в Google Play.
+        </p>
+      </section>
+
+      <section class="panel controls">
+        <label class="control-label" for="search">Поиск</label>
+        <input id="search" type="text" placeholder="Например: Minecraft" autocomplete="off" />
+
+        <label class="control-label" for="sort">Сортировка</label>
+        <select id="sort">
+          <option value="popular">По популярности</option>
+          <option value="name">По названию</option>
+          <option value="genre">По жанру</option>
+          <option value="rating">По рейтингу</option>
+        </select>
+
+        <label class="control-label">Разделы</label>
+        <div class="chips" id="genreChips">
+          <button class="chip active" data-genre="all">Все</button>
+          <button class="chip" data-genre="Action">Action</button>
+          <button class="chip" data-genre="Shooter">Shooter</button>
+          <button class="chip" data-genre="Racing">Racing</button>
+          <button class="chip" data-genre="Sandbox">Sandbox</button>
+          <button class="chip" data-genre="Strategy">Strategy</button>
+          <button class="chip" data-genre="RPG">RPG</button>
+          <button class="chip" data-genre="Arcade">Arcade</button>
+          <button class="chip" data-genre="Sports">Sports</button>
+        </div>
+
+        <button id="favoritesOnly" class="toggle-btn">Показать только избранное</button>
+        <button id="resetFilters" class="secondary-btn">Сбросить фильтры</button>
+      </section>
+
+      <section class="panel mini-info">
+        <h3>Что умеет сайт</h3>
+        <ul>
+          <li>Все игры видны сразу</li>
+          <li>Избранное сохраняется</li>
+          <li>Кнопка Google Play у каждой игры</li>
+          <li>Модальное окно с деталями</li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="content">
+      <section class="featured panel" id="featured">
+        <div class="featured-copy">
+          <div class="eyebrow">Featured</div>
+          <h2 id="featuredTitle">Выделенная игра</h2>
+          <p id="featuredText">Выберите игру в библиотеке, чтобы увидеть подробности.</p>
+          <div class="featured-meta">
+            <span id="featuredGenre" class="meta-pill">—</span>
+            <span id="featuredRating" class="meta-pill">—</span>
+            <span id="featuredBadge" class="meta-pill accent">Popular</span>
+          </div>
+        </div>
+        <div class="featured-visual" id="featuredVisual"></div>
+      </section>
+
+      <section class="grid-head">
+        <div>
+          <h2>Каталог игр</h2>
+          <p id="resultText">Показываются все игры.</p>
+        </div>
+      </section>
+
+      <section id="gamesGrid" class="games-grid"></section>
+    </section>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal">×</button>
+      <div class="modal-cover" id="modalCover"></div>
+      <div class="modal-body">
+        <div class="modal-top">
+          <div>
+            <div class="eyebrow">Game details</div>
+            <h3 id="modalTitle"></h3>
+            <p id="modalGenre"></p>
+          </div>
+          <div class="rating-box">
+            <span id="modalRating"></span>
+            <small>rating</small>
+          </div>
+        </div>
+
+        <p id="modalDescription" class="modal-desc"></p>
+
+        <div class="modal-tags">
+          <span id="modalBadge" class="meta-pill accent">Popular</span>
+          <span id="modalPlatform" class="meta-pill">Android</span>
+        </div>
+
+        <div class="modal-actions">
+          <a id="modalPlayLink" class="primary-btn" target="_blank" rel="noopener noreferrer">Открыть в Google Play</a>
+          <button id="modalFavBtn" class="secondary-btn">В избранное</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
